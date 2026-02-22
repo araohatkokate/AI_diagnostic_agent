@@ -146,6 +146,10 @@ class ChatSession:
         self.origin_lat: float = 32.7767
         self.origin_lng: float = -96.7970
         self.location_address: Optional[str] = None
+        # Tracks how many user turns have been collected — used to force triage
+        self.user_turns: int = 0
+        # If LLM jumps to transport before triage runs, store intent here
+        self.pending_transport: Optional[str] = None  # "book_ambulance" | "self_transport"
 
 
 _sessions: dict[str, ChatSession] = {}
@@ -234,14 +238,35 @@ async def process_chat_turn(
     session.messages.append(ConversationMessage(role="user", content=user_text))
     session.transcript_accumulator += f"\nUser: {user_text}"
 
+    # Track turns only while still collecting
+    if session.state == "collecting":
+        session.user_turns += 1
+
+    # Build message list — optionally inject a force-triage nudge
+    messages_to_send = [{"role": m.role, "content": m.content} for m in session.messages]
+    # Turn 3: nudge the LLM strongly to emit [[TRIAGE_READY]]
+    if session.state == "collecting" and session.user_turns >= 3:
+        messages_to_send.append({
+            "role": "system",
+            "content": (
+                "[SYSTEM] You have collected enough information. "
+                "You MUST emit [[TRIAGE_READY]] in your VERY NEXT reply. "
+                "Do not ask any more questions."
+            ),
+        })
+
     client = _get_client()
     response = await client.chat.completions.create(
         model=settings.model_conversation,
-        messages=[{"role": m.role, "content": m.content} for m in session.messages],
+        messages=messages_to_send,
         temperature=0.3,
         max_tokens=220,
     )
     raw: str = response.choices[0].message.content.strip()
+
+    # Hard-force triage after turn 4 if LLM still hasn't triggered it
+    if session.state == "collecting" and session.user_turns >= 4 and TOKEN_TRIAGE not in raw:
+        raw = TOKEN_TRIAGE + " I have the information I need — running the emergency assessment now."
 
     # Detect action tokens
     action: str | None = None
@@ -249,11 +274,25 @@ async def process_chat_turn(
         action = "triage_ready"
         session.state = "triaging"
     elif TOKEN_BOOK in raw:
-        action = "book_ambulance"
-        session.state = "booking"
+        if session.state == "collecting":
+            # LLM jumped ahead — force triage first, remember ambulance intent
+            session.pending_transport = "book_ambulance"
+            action = "triage_ready"
+            session.state = "triaging"
+            raw = TOKEN_TRIAGE + " I have enough information — running the emergency assessment now."
+        else:
+            action = "book_ambulance"
+            session.state = "booking"
     elif TOKEN_SELF in raw:
-        action = "self_transport"
-        session.state = "done"
+        if session.state == "collecting":
+            # LLM jumped ahead — force triage first, remember self-transport intent
+            session.pending_transport = "self_transport"
+            action = "triage_ready"
+            session.state = "triaging"
+            raw = TOKEN_TRIAGE + " I have enough information — running the emergency assessment now."
+        else:
+            action = "self_transport"
+            session.state = "done"
     else:
         doc_match = TOKEN_DOC_RE.search(raw)
         if doc_match:

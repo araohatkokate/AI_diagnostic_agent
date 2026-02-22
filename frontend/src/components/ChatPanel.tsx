@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from "react";
-import { Send, Bot, User, Ambulance, CheckCircle, Loader2, MapPin, Clock, UserRound } from "lucide-react";
+import { Send, Bot, User, Ambulance, CheckCircle, Loader2, MapPin, Clock, UserRound, Mic, MicOff, Volume2, VolumeX } from "lucide-react";
 import clsx from "clsx";
 import { useChatSocket, type ChatEvent } from "../hooks/useChatSocket";
 import type { UserLocation } from "../hooks/useLocation";
@@ -139,6 +139,8 @@ function ThinkingBubble() {
 
 // ── Main ChatPanel ────────────────────────────────────────────────────────────
 
+// ElevenLabs STT/TTS — no browser shims needed
+
 export function ChatPanel({ sessionId, callbacks, location }: Props) {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
@@ -147,9 +149,59 @@ export function ChatPanel({ sessionId, callbacks, location }: Props) {
   const bottomRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
+  // ── Voice / TTS state ─────────────────────────────────────────────────────
+  const [isRecording, setIsRecording] = useState(false);
+  const [ttsEnabled, setTtsEnabled] = useState(true);
+  const mediaRecorderRef = useRef<MediaRecorder | null>(null);
+  const audioChunksRef = useRef<Blob[]>([]);
+  const stopRequestedRef = useRef(false);
+  const audioCtxRef = useRef<AudioContext | null>(null);
+  const activeSourceRef = useRef<AudioBufferSourceNode | null>(null);
+
+  // Unlock AudioContext on first user gesture so TTS autoplay works
+  const unlockAudio = useCallback(() => {
+    if (!audioCtxRef.current) {
+      audioCtxRef.current = new AudioContext();
+    }
+    if (audioCtxRef.current.state === "suspended") {
+      audioCtxRef.current.resume();
+    }
+  }, [])
+
+  // ── addMessage (declared early — used by voice handlers below) ────────────
   const addMessage = useCallback((msg: Omit<ChatMessage, "id">) => {
     setMessages((prev) => [...prev, { ...msg, id: crypto.randomUUID() }]);
   }, []);
+
+  const speakText = useCallback(async (text: string) => {
+    if (!ttsEnabled) return;
+    try {
+      const res = await fetch("/api/chat/tts", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text }),
+      });
+      if (!res.ok) return;
+      const arrayBuf = await res.arrayBuffer();
+      const ctx = audioCtxRef.current ?? new AudioContext();
+      audioCtxRef.current = ctx;
+      if (ctx.state === "suspended") await ctx.resume();
+      const decoded = await ctx.decodeAudioData(arrayBuf);
+      // Stop any currently playing audio before starting new one
+      if (activeSourceRef.current) {
+        try { activeSourceRef.current.stop(); } catch { /* already stopped */ }
+        activeSourceRef.current = null;
+      }
+      const src = ctx.createBufferSource();
+      src.buffer = decoded;
+      src.connect(ctx.destination);
+      src.onended = () => { activeSourceRef.current = null; };
+      activeSourceRef.current = src;
+      src.start(0);
+    } catch {
+      // TTS failure is non-fatal — silently ignore
+    }
+  }, [ttsEnabled]);
 
   const handleEvent = useCallback(
     (event: ChatEvent) => {
@@ -158,6 +210,7 @@ export function ChatPanel({ sessionId, callbacks, location }: Props) {
       if (e.type === "agent_message") {
         setThinking(false);
         addMessage({ role: "agent", text: e.text });
+        if (e.text) speakText(e.text);
       } else if (e.type === "thinking") {
         setThinking(true);
       } else if (e.type === "patient") {
@@ -188,7 +241,7 @@ export function ChatPanel({ sessionId, callbacks, location }: Props) {
         setDisabled(false);
       }
     },
-    [addMessage, callbacks],
+    [addMessage, callbacks, speakText],
   );
 
   // Cast to satisfy TypeScript — the discriminated union is correct at runtime
@@ -196,6 +249,71 @@ export function ChatPanel({ sessionId, callbacks, location }: Props) {
     sessionId,
     onEvent: handleEvent,
   });
+
+  // ── Voice recording (MediaRecorder → ElevenLabs Scribe) ─────────────────
+  const startRecording = useCallback(async () => {
+    stopRequestedRef.current = false;
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+
+      // User released the button before mic permission resolved — abort cleanly
+      if (stopRequestedRef.current) {
+        stream.getTracks().forEach((t) => t.stop());
+        return;
+      }
+
+      const mimeType = MediaRecorder.isTypeSupported("audio/webm;codecs=opus")
+        ? "audio/webm;codecs=opus"
+        : "audio/webm";
+      const mr = new MediaRecorder(stream, { mimeType });
+      audioChunksRef.current = [];
+
+      mr.ondataavailable = (e) => {
+        if (e.data.size > 0) audioChunksRef.current.push(e.data);
+      };
+
+      mr.onstop = async () => {
+        stream.getTracks().forEach((t) => t.stop());
+        setIsRecording(false);
+        const blob = new Blob(audioChunksRef.current, { type: mimeType });
+        if (blob.size < 1000) return; // too short — ignore
+        try {
+          const fd = new FormData();
+          fd.append("audio", blob, "voice.webm");
+          const res = await fetch("/api/chat/transcribe", { method: "POST", body: fd });
+          if (!res.ok) throw new Error("Transcription failed");
+          const { text } = await res.json() as { text: string };
+          if (text?.trim()) {
+            addMessage({ role: "user", text });
+            sendMessage(text);
+          }
+        } catch {
+          addMessage({ role: "agent", text: "⚠️ Could not transcribe audio. Please try again." });
+        }
+      };
+
+      mediaRecorderRef.current = mr;
+      mr.start();
+      setIsRecording(true);
+
+      // Handle the case where stop was requested between getUserMedia and mr.start()
+      if (stopRequestedRef.current) {
+        mr.stop();
+        mediaRecorderRef.current = null;
+      }
+    } catch {
+      setIsRecording(false);
+      addMessage({ role: "agent", text: "⚠️ Microphone access denied. Please allow mic permissions." });
+    }
+  }, [addMessage, sendMessage]);
+
+  const stopRecording = useCallback(() => {
+    stopRequestedRef.current = true;
+    if (mediaRecorderRef.current && mediaRecorderRef.current.state !== "inactive") {
+      mediaRecorderRef.current.stop();
+    }
+    mediaRecorderRef.current = null;
+  }, []);
 
   // Send location to backend whenever it is granted / updated
   useEffect(() => {
@@ -233,12 +351,21 @@ export function ChatPanel({ sessionId, callbacks, location }: Props) {
           <Bot size={14} className="text-red-400" />
           Emergency Dispatcher AI
         </span>
-        <button
-          onClick={callbacks.onReset}
-          className="text-[10px] text-gray-600 hover:text-gray-400 transition-colors"
-        >
-          New Case
-        </button>
+        <div className="flex items-center gap-3">
+          <button
+            onClick={() => setTtsEnabled((v) => !v)}
+            className="text-gray-600 hover:text-gray-400 transition-colors"
+            title={ttsEnabled ? "Mute agent voice" : "Enable agent voice"}
+          >
+            {ttsEnabled ? <Volume2 size={13} className="text-blue-400" /> : <VolumeX size={13} />}
+          </button>
+          <button
+            onClick={callbacks.onReset}
+            className="text-[10px] text-gray-600 hover:text-gray-400 transition-colors"
+          >
+            New Case
+          </button>
+        </div>
       </div>
 
       {/* Messages */}
@@ -305,6 +432,25 @@ export function ChatPanel({ sessionId, callbacks, location }: Props) {
 
       {/* Input */}
       <div className="shrink-0 border-t border-gray-800 pt-3 flex gap-2">
+        {/* Mic button — hold to talk */}
+        <button
+          onMouseDown={(e) => { e.preventDefault(); unlockAudio(); if (!disabled) startRecording(); }}
+          onMouseUp={() => stopRecording()}
+          onTouchStart={(e) => { e.preventDefault(); if (!disabled) startRecording(); }}
+          onTouchEnd={() => stopRecording()}
+          disabled={disabled}
+          title="Hold to speak"
+          className={clsx(
+            "w-8 h-8 rounded-lg flex items-center justify-center transition-colors shrink-0 select-none",
+            isRecording
+              ? "bg-red-600 text-white animate-pulse"
+              : "bg-gray-800 hover:bg-gray-700 text-gray-500 hover:text-gray-300",
+            disabled && "opacity-40 cursor-not-allowed",
+          )}
+        >
+          {isRecording ? <MicOff size={13} /> : <Mic size={13} />}
+        </button>
+
         <input
           ref={inputRef}
           type="text"
@@ -312,7 +458,7 @@ export function ChatPanel({ sessionId, callbacks, location }: Props) {
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={handleKeyDown}
           disabled={disabled}
-          placeholder="Describe the emergency…"
+          placeholder={isRecording ? "Listening… release to send" : "Hold 🎤 or type the emergency…"}
           className={clsx(
             "flex-1 bg-gray-800 border border-gray-700 rounded-lg px-3 py-2",
             "text-xs text-gray-200 placeholder-gray-600",

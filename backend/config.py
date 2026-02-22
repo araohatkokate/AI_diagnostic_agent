@@ -14,6 +14,10 @@ class Settings(BaseSettings):
     avg_ambulance_speed_kmh: float = 60.0  # default sim speed
     cors_origins: list[str] = ["http://localhost:5173", "http://localhost:5174", "http://localhost:3000"]
 
+    # ── ElevenLabs voice (STT + TTS) ─────────────────────────────────────────
+    elevenlabs_api_key: str = ""          # from elevenlabs.io → Profile → API Keys
+    elevenlabs_voice_id: str = "21m00Tcm4TlvDq8ikWAM"  # Rachel — free tier default
+
     # ── Twilio voice agent ────────────────────────────────────────────────────
     twilio_account_sid: str = ""          # from Twilio console
     twilio_auth_token: str = ""           # from Twilio console

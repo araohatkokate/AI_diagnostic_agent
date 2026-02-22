@@ -1,39 +1,58 @@
 """
-Voice transcription layer — wraps OpenAI Whisper API.
-Accepts raw audio bytes or a file path and returns transcript text.
+Voice transcription layer — ElevenLabs Scribe (primary) with Whisper fallback.
 """
 from __future__ import annotations
 import io
+import httpx
 import aiofiles
-from openai import AsyncOpenAI
 from config import settings
-
-# Singleton client — reuse the same HTTP connection pool across all calls
-_client: AsyncOpenAI | None = None
-
-def _get_client() -> AsyncOpenAI:
-    global _client
-    if _client is None:
-        _client = AsyncOpenAI(api_key=settings.openai_api_key)
-    return _client
 
 
 async def transcribe_audio(audio_bytes: bytes, filename: str = "audio.webm") -> str:
     """
-    Send raw audio bytes to OpenAI Whisper and return the transcript.
-    Supports webm, mp4, wav, m4a, ogg, mp3, flac.
+    Transcribe audio bytes via ElevenLabs Scribe (if key configured),
+    otherwise fall back to OpenAI Whisper via OpenRouter.
     """
-    client = _get_client()
+    if settings.elevenlabs_api_key:
+        return await _transcribe_elevenlabs(audio_bytes, filename)
+    return await _transcribe_whisper(audio_bytes, filename)
 
+
+async def _transcribe_elevenlabs(audio_bytes: bytes, filename: str) -> str:
+    """ElevenLabs Scribe v1 — highest quality STT."""
+    # Ensure a supported extension so ElevenLabs can detect format
+    if not any(filename.endswith(ext) for ext in (".webm", ".mp3", ".wav", ".m4a", ".ogg")):
+        filename = "audio.webm"
+    async with httpx.AsyncClient(timeout=30) as client:
+        response = await client.post(
+            "https://api.elevenlabs.io/v1/speech-to-text",
+            headers={"xi-api-key": settings.elevenlabs_api_key},
+            files={"file": (filename, io.BytesIO(audio_bytes))},
+            data={"model_id": "scribe_v1", "language_code": "en"},
+        )
+        if not response.is_success:
+            raise RuntimeError(
+                f"ElevenLabs STT error {response.status_code}: {response.text[:300]}"
+            )
+        result = response.json()
+        return result.get("text", "").strip()
+
+
+async def _transcribe_whisper(audio_bytes: bytes, filename: str) -> str:
+    """OpenAI Whisper fallback (requires a real OpenAI key, not OpenRouter)."""
+    from openai import AsyncOpenAI
+    client = AsyncOpenAI(
+        api_key=settings.openai_api_key,
+        base_url="https://api.openai.com/v1",
+    )
     audio_file = io.BytesIO(audio_bytes)
-    audio_file.name = filename  # OpenAI SDK reads the .name attribute for MIME type
-
+    audio_file.name = filename
     response = await client.audio.transcriptions.create(
-        model=settings.whisper_model,
+        model="whisper-1",
         file=audio_file,
         response_format="text",
         language="en",
-        temperature=0,          # deterministic decoding — faster on the API side
+        temperature=0,
         prompt=(
             "This is an emergency call. The speaker may be describing medical symptoms, "
             "injuries, age, location, and urgency. Transcribe accurately."

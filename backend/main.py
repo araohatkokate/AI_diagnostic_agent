@@ -250,7 +250,39 @@ class TextTriageRequest(BaseModel):
     origin_lng: float = -74.0059
 
 
-@app.post("/api/triage/text")
+@app.post("/api/chat/transcribe")
+async def chat_transcribe(audio: UploadFile = File(...)):
+    """
+    Transcribe browser mic audio via ElevenLabs Scribe for the voice chat feature.
+    Returns { "text": "..." }
+    """
+    try:
+        audio_bytes = await audio.read()
+        transcript = await transcribe_audio(audio_bytes, audio.filename or "audio.webm")
+    except Exception as e:
+        raise HTTPException(status_code=422, detail=f"Transcription failed: {e}")
+    return {"text": transcript}
+
+
+class TTSRequest(BaseModel):
+    text: str
+
+
+@app.post("/api/chat/tts")
+async def chat_tts(req: TTSRequest):
+    """Convert agent text to speech using ElevenLabs. Returns MP3 audio."""
+    from voice.tts import synthesize
+    from fastapi.responses import Response as FastAPIResponse
+    try:
+        audio_bytes = await synthesize(req.text)
+    except RuntimeError as e:
+        raise HTTPException(status_code=503, detail=str(e))
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"TTS failed: {e}")
+    return FastAPIResponse(content=audio_bytes, media_type="audio/mpeg")
+
+
+
 async def triage_from_text(req: TextTriageRequest):
     """Process a text transcript through the full pipeline (synchronous response)."""
     session_id = req.session_id or str(uuid.uuid4())
@@ -405,9 +437,26 @@ async def chat_websocket(websocket: WebSocket, session_id: str):
             except Exception as db_exc:
                 print(f"⚠️  Patient DB save failed: {db_exc}", flush=True)
 
-            # Ask about ambulance
-            ambulance_msg = await ask_ambulance_check(session_id, result)
-            await send({"type": "agent_message", "text": ambulance_msg})
+            # If the LLM already told us the transport intent (jumped ahead of triage),
+            # auto-handle it instead of asking again.
+            pending = session.pending_transport
+            session.pending_transport = None  # consume it
+
+            if pending == "self_transport":
+                await send({"type": "self_transport"})
+                doctor_msg = await ask_doctor_check(session_id)
+                if doctor_msg:
+                    await send({"type": "agent_message", "text": doctor_msg})
+            elif pending == "book_ambulance":
+                booking = book_ambulance(session_id)
+                await send({"type": "ambulance_booked", "data": booking.model_dump()})
+                doctor_msg = await ask_doctor_check(session_id)
+                if doctor_msg:
+                    await send({"type": "agent_message", "text": doctor_msg})
+            else:
+                # Normal flow — ask about ambulance
+                ambulance_msg = await ask_ambulance_check(session_id, result)
+                await send({"type": "agent_message", "text": ambulance_msg})
 
         except Exception as exc:
             tb = traceback.format_exc()

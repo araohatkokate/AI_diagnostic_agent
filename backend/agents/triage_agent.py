@@ -19,7 +19,85 @@ SPECIALTY_MAP: dict[str, list[str]] = {
     "obstetric":     ["obstetrics", "gynecology", "maternal-fetal medicine"],
     "toxicology":    ["toxicology", "poison control", "overdose treatment"],
     "eye":           ["ophthalmology", "ocular trauma"],
+    "urology":       ["urology", "urological surgery"],
+    "nephrology":    ["nephrology", "urology", "interventional radiology"],
+    "hepatology":    ["hepatology", "gastroenterology", "general surgery"],
+    "vascular":      ["vascular surgery", "cardiovascular surgery"],
+    "spinal":        ["neurosurgery", "spine surgery", "orthopedics"],
     "general":       ["general medicine", "emergency medicine", "internal medicine"],
+}
+
+# ─── Critical Body Part Priority Map ─────────────────────────────────────────
+# Maps canonical body-part name → minimum ESI level (lower = more severe)
+# If the computed ESI is numerically higher (less urgent) than this minimum,
+# the body part finding escalates it upward.
+
+CRITICAL_BODY_PARTS: dict[str, int] = {
+    "heart":     1,   # Cardiac — immediate life threat
+    "aorta":     1,   # Major vessel — exsanguination risk
+    "brain":     1,   # Neurological — irreversible damage window
+    "spine":     2,   # Spinal cord — paralysis risk
+    "liver":     2,   # Highly vascular solid organ
+    "spleen":    2,   # Highly vascular solid organ
+    "kidney":    2,   # Paired organ but renal crisis is urgent
+    "lung":      2,   # Respiratory compromise
+    "testicle":  2,   # Torsion / trauma — time-sensitive
+    "eye":       3,   # Vision-threatening
+    "neck":      2,   # Airway / vascular proximity
+    "ovary":     2,   # Torsion — time-sensitive
+}
+
+# Colloquial / anatomical aliases → canonical key in CRITICAL_BODY_PARTS
+BODY_PART_ALIASES: dict[str, str] = {
+    # heart / vascular
+    "cardiac": "heart", "coronary": "heart", "myocardium": "heart",
+    "myocardial": "heart",
+    "aortic": "aorta",
+    # brain / head
+    "head": "brain", "skull": "brain", "cranium": "brain",
+    "cranial": "brain", "cerebral": "brain", "intracranial": "brain",
+    # spine
+    "spinal": "spine", "vertebra": "spine", "vertebral": "spine",
+    "disc": "spine", "cord": "spine",
+    # liver / abdomen
+    "hepatic": "liver", "abdomen": "liver", "abdominal": "liver",
+    "belly": "liver", "stomach": "liver",
+    # spleen
+    "splenic": "spleen",
+    # kidney / flank
+    "renal": "kidney", "flank": "kidney", "kidneys": "kidney",
+    # lung / chest
+    "pulmonary": "lung", "lungs": "lung", "chest": "lung",
+    "thoracic": "lung", "thorax": "lung",
+    # testicle — colloquial
+    "testicles": "testicle", "testicular": "testicle",
+    "balls": "testicle", "ball": "testicle",
+    "nut": "testicle", "nuts": "testicle", "groin": "testicle",
+    "scrotum": "testicle", "scrotal": "testicle",
+    # eye
+    "eyes": "eye", "ocular": "eye", "orbital": "eye", "retina": "eye",
+    "retinal": "eye",
+    # neck / throat / airway
+    "throat": "neck", "windpipe": "neck", "trachea": "neck",
+    "carotid": "neck", "jugular": "neck",
+    # ovary
+    "ovarian": "ovary", "ovaries": "ovary",
+}
+
+# Maps critical body part → recommended specialty key in SPECIALTY_MAP
+BODY_PART_SPECIALTY: dict[str, str] = {
+    "heart":    "cardiac",
+    "aorta":    "vascular",
+    "brain":    "neuro",
+    "spine":    "spinal",
+    "liver":    "hepatology",
+    "spleen":   "hepatology",
+    "kidney":   "nephrology",
+    "lung":     "respiratory",
+    "testicle": "urology",
+    "eye":      "eye",
+    "neck":     "vascular",
+    "ovary":    "urology",
 }
 
 # ─── Red-Flag Keyword Sets ────────────────────────────────────────────────────
@@ -63,17 +141,56 @@ LEVEL2_SYMPTOM_KEYWORDS = {
 
 CARDIAC_KEYWORDS   = {"chest pain", "heart attack", "stemi", "palpitation", "cardiac arrest"}
 STROKE_KEYWORDS    = {"stroke", "facial droop", "arm weakness", "speech slur", "thunderclap"}
-TRAUMA_KEYWORDS    = {
+TRAUMA_KEYWORDS    = {  # broad — used only for specialty matching
     "trauma", "accident", "fall", "stabbing", "gunshot", "collision",
     "bite", "bitten", "dog bite", "animal bite", "bit by",
     "laceration", "wound", "injury", "injured", "severed", "amputation",
     "fracture", "broken", "dislocation", "crush",
 }
+
+# High-mechanism trauma that alone justifies at least ESI 3
+SIGNIFICANT_TRAUMA_KEYWORDS = {
+    "accident", "collision", "rollover", "mvc",
+    "stabbing", "stab", "gunshot", "shot", "bullet",
+    "bite", "bitten", "dog bite", "animal bite", "bit by",
+    "amputation", "severed", "degloving", "crush", "crushing",
+    "fell from", "fall from", "fell off", "fell down stairs",
+    "high-speed", "high speed",
+    "assaulted", "assault", "attacked",
+    "fracture", "broken bone", "dislocation",
+}
 RESPIRATORY_KEYWORDS = {"shortness of breath", "dyspnea", "breathlessness", "stridor", "wheeze", "asthma"}
 PEDIATRIC_FLAGS    = {"child", "infant", "baby", "toddler", "newborn"}
 BURN_KEYWORDS      = {"burn", "fire", "scalding"}
-OBSTETRIC_KEYWORDS = {"pregnancy", "pregnant", "labor", "contractions", "bleeding in pregnancy"}
 TOXICOLOGY_KEYWORDS = {"overdose", "poisoning", "toxic", "ingested", "ingestion", "drug overdose"}
+
+# Obstetric urgency tiers
+# ESI 1 — imminent/active delivery, uncontrolled obstetric hemorrhage
+OBSTETRIC_IMMINENT_KEYWORDS = {
+    "crowning", "baby crowning", "baby coming out", "delivering now",
+    "birth now", "giving birth", "baby is coming", "head is out",
+    "cord prolapse", "umbilical cord out", "breech delivery",
+    "uncontrolled obstetric bleeding", "postpartum hemorrhage",
+    "massive obstetric bleeding",
+}
+# ESI 2 — active labor, major obstetric emergency
+OBSTETRIC_EMERGENT_KEYWORDS = {
+    "labor", "labour", "active labor", "contractions", "contraction",
+    "water broke", "waters broke", "membranes ruptured", "amniotic fluid",
+    "eclampsia", "preeclampsia", "pre-eclampsia",
+    "placenta abruption", "placental abruption", "abruption",
+    "placenta previa", "ectopic pregnancy", "ectopic rupture",
+    "miscarriage", "pregnancy loss", "fetal distress",
+    "childbirth", "child birth", "delivering", "in labor",
+    "pregnancy complication", "obstetric emergency",
+    "bleeding in pregnancy", "vaginal bleeding pregnant",
+    "preterm labor", "premature labor",
+}
+# ESI 3 — stable pregnancy concern
+OBSTETRIC_KEYWORDS = {
+    "pregnancy", "pregnant", "prenatal", "antenatal", "gestational",
+    "trimester",
+}
 NEURO_KEYWORDS     = {"headache", "seizure", "stroke", "neurological", "altered consciousness"}
 
 
@@ -107,6 +224,36 @@ def _phrase_match(combined_str: str, keywords: set[str]) -> bool:
     return any(kw in combined_str for kw in keywords)
 
 
+def _detect_critical_body_parts(combined_str: str) -> dict[str, int]:
+    """
+    Scan the combined symptom/complaint string for critical body-part references.
+    Returns a dict of { canonical_part: min_esi_level } for every part found.
+    Uses strict word-boundary matching to avoid false positives like
+    'liver' matching inside 'delivering'.
+    """
+    import re
+    # Build a set of whole words from the combined string
+    words = set(re.findall(r"[a-z]+", combined_str))
+
+    found: dict[str, int] = {}
+
+    def _register(canonical: str) -> None:
+        if canonical in CRITICAL_BODY_PARTS:
+            found[canonical] = CRITICAL_BODY_PARTS[canonical]
+
+    # Check canonical names — word-boundary only
+    for part in CRITICAL_BODY_PARTS:
+        if part in words:
+            _register(part)
+
+    # Check aliases — word-boundary only
+    for alias, canonical in BODY_PART_ALIASES.items():
+        if alias in words:
+            _register(canonical)
+
+    return found
+
+
 # ─── Rule-Based Scoring ───────────────────────────────────────────────────────
 
 def compute_triage(patient: PatientProfile, guideline_excerpt: str = "") -> TriageResult:
@@ -127,6 +274,17 @@ def compute_triage(patient: PatientProfile, guideline_excerpt: str = "") -> Tria
     if any(kw in combined_str for kw in LEVEL1_SYMPTOM_KEYWORDS):
         red_flags.append("Level-1 red flag symptom detected")
         severity = 1
+
+    # ── Obstetric checks (before general level scoring) ─────────
+    if _phrase_match(combined_str, OBSTETRIC_IMMINENT_KEYWORDS):
+        red_flags.append("Imminent delivery / critical obstetric emergency")
+        severity = min(severity, 1)
+    elif _phrase_match(combined_str, OBSTETRIC_EMERGENT_KEYWORDS):
+        red_flags.append("Active labor or major obstetric emergency — immediate assessment required")
+        severity = min(severity, 2)
+    elif _phrase_match(combined_str, OBSTETRIC_KEYWORDS):
+        red_flags.append("Pregnancy-related complaint — obstetric review needed")
+        severity = min(severity, 3)
 
     # ── Level 2 checks ───────────────────────────────────────────
     if severity > 2:
@@ -159,18 +317,42 @@ def compute_triage(patient: PatientProfile, guideline_excerpt: str = "") -> Tria
         has_fever = any(kw in combined_str for kw in {"fever", "temperature", "febrile"})
         has_vomiting = any(kw in combined_str for kw in {"vomiting", "vomit", "nausea"})
         has_fracture = any(kw in combined_str for kw in {"fracture", "broken bone", "dislocation"})
-        # Any trauma (even without current bleeding) needs at least ESI 3
-        has_trauma = patient.trauma or _phrase_match(combined_str, TRAUMA_KEYWORDS)
-        if moderate_pain or has_fever or has_vomiting or has_fracture or has_trauma:
+        # Only HIGH-mechanism trauma escalates to ESI 3 without other severity factors
+        has_significant_trauma = (
+            _phrase_match(combined_str, SIGNIFICANT_TRAUMA_KEYWORDS)
+            or (patient.trauma and (patient.pain_scale or 0) >= 5)
+        )
+        if moderate_pain or has_fever or has_vomiting or has_fracture or has_significant_trauma:
             severity = 3
-            if has_trauma and not (patient.bleeding):
+            if has_significant_trauma and not patient.bleeding:
                 red_flags.append("Traumatic mechanism — monitoring required")
 
     # ── Level 4 checks ───────────────────────────────────────────
     if severity > 4:
+        # Minor trauma (fall, slip, trip) or low pain settles here
+        minor_trauma = _phrase_match(combined_str, {"fall", "fell", "slip", "trip", "sprain", "strain"})
         minor_injury = any(kw in combined_str for kw in {"laceration", "cut", "sprain", "minor"})
-        if minor_injury or (patient.pain_scale or 0) in range(1, 5):
+        if minor_injury or minor_trauma or patient.trauma or (patient.pain_scale or 0) in range(1, 5):
             severity = 4
+
+    # ── Critical body-part escalation ─────────────────────────────
+    # Check for high-priority anatomical involvement and escalate ESI if needed.
+    critical_parts = _detect_critical_body_parts(combined_str)
+    if critical_parts:
+        min_esi_from_parts = min(critical_parts.values())  # lower = more urgent
+        if min_esi_from_parts < severity:
+            old_severity = severity
+            severity = min_esi_from_parts
+            escalated_parts = [p for p, lvl in critical_parts.items() if lvl <= old_severity]
+            red_flags.append(
+                f"Critical body part involvement detected: "
+                f"{', '.join(escalated_parts)} — severity escalated to ESI {severity}"
+            )
+        else:
+            # Still note the involvement even if ESI didn't change
+            red_flags.append(
+                f"High-priority body part(s) involved: {', '.join(critical_parts.keys())}"
+            )
 
     # ── Specialty matching ────────────────────────────────────────
     if _phrase_match(combined_str, CARDIAC_KEYWORDS):
@@ -186,10 +368,20 @@ def compute_triage(patient: PatientProfile, guideline_excerpt: str = "") -> Tria
         recommended_specialties.extend(SPECIALTY_MAP["pediatric"])
     if _phrase_match(combined_str, BURN_KEYWORDS):
         recommended_specialties.extend(SPECIALTY_MAP["burn"])
-    if _phrase_match(combined_str, OBSTETRIC_KEYWORDS):
+    if (
+        _phrase_match(combined_str, OBSTETRIC_IMMINENT_KEYWORDS)
+        or _phrase_match(combined_str, OBSTETRIC_EMERGENT_KEYWORDS)
+        or _phrase_match(combined_str, OBSTETRIC_KEYWORDS)
+    ):
         recommended_specialties.extend(SPECIALTY_MAP["obstetric"])
     if _phrase_match(combined_str, TOXICOLOGY_KEYWORDS):
         recommended_specialties.extend(SPECIALTY_MAP["toxicology"])
+
+    # Body-part specialty routing
+    for part in critical_parts:
+        specialty_key = BODY_PART_SPECIALTY.get(part)
+        if specialty_key and specialty_key in SPECIALTY_MAP:
+            recommended_specialties.extend(SPECIALTY_MAP[specialty_key])
 
     if not recommended_specialties:
         recommended_specialties.extend(SPECIALTY_MAP["general"])
