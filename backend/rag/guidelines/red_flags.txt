@@ -1,0 +1,94 @@
+Medical Red Flag Symptoms — High-Acuity Clinical Reference
+
+These symptoms indicate potentially life-threatening conditions and should
+immediately elevate the triage severity to Level 1 or Level 2.
+
+=============================================================================
+CARDIOVASCULAR RED FLAGS
+=============================================================================
+- Crushing / pressure chest pain (especially with diaphoresis, radiation to left arm, jaw, or back)
+- Sudden severe chest pain described as "tearing" or "ripping" → suspect aortic dissection
+- Palpitations with syncope or near-syncope → suspect lethal arrhythmia
+- Bilateral leg swelling + pleuritic chest pain + tachycardia → suspect pulmonary embolism
+- Cold, mottled, pulseless extremity → acute limb ischemia
+- Signs of acute heart failure: paroxysmal nocturnal dyspnea, orthopnea, crackles bilaterally
+
+=============================================================================
+NEUROLOGICAL RED FLAGS
+=============================================================================
+- Sudden worst-ever headache ("thunderclap") → subarachnoid hemorrhage until proven otherwise
+- FAST positive: Facial drooping, Arm weakness, Speech difficulty, Time critical → acute stroke
+- Acute confusion / delirium + fever + neck stiffness + photophobia → meningitis / encephalitis
+- New seizure in adult with no prior history
+- Sudden-onset vision loss (monocular or binocular) → retinal artery occlusion / stroke
+- Vertigo + falls + diplopia → posterior circulation stroke
+- Progressive ascending weakness / areflexia → Guillain-Barré syndrome
+
+=============================================================================
+RESPIRATORY RED FLAGS
+=============================================================================
+- Stridor (high-pitched breathing) → upper airway obstruction — IMMEDIATE THREAT
+- SpO2 < 90% on room air despite repositioning
+- Rapid respiratory rate > 30/min at rest
+- Cyanosis (bluish discoloration of lips or fingertips)
+- Use of accessory muscles / retractions / nasal flaring
+- Unable to speak in full sentences due to dyspnea
+- Wheeze that is not responding to bronchodilators → status asthmaticus
+
+=============================================================================
+SEPSIS / INFECTION RED FLAGS (qSOFA)
+=============================================================================
+- Respiratory rate ≥ 22/min
+- Altered mental status (any)
+- Systolic blood pressure ≤ 100 mmHg
+Two or more qSOFA criteria in a suspected infection → suspect sepsis → ESI 2
+
+Additional sepsis flags:
+- Fever > 38.3°C OR hypothermia < 35°C
+- Tachycardia > 90 bpm
+- WBC > 12,000 or < 4,000
+
+=============================================================================
+ABDOMINAL RED FLAGS
+=============================================================================
+- Board-like rigid abdomen → peritonitis
+- Pulsatile abdominal mass + severe pain → AAA (aortic aneurysm) rupture
+- Sudden severe periumbilical pain → mesenteric ischemia
+- Right lower quadrant pain + fever + migration from periumbilical → appendicitis
+- Hematemesis (vomiting blood) or melena (black tarry stool) → GI hemorrhage
+- Jaundice + fever + RUQ pain (Charcot's triad) → ascending cholangitis
+
+=============================================================================
+TRAUMA RED FLAGS
+=============================================================================
+- High-energy mechanism: MVC > 50 mph, fall > 3 meters, blast injury
+- GCS < 14 after head injury
+- Penetrating injury to chest / abdomen / neck
+- Suspected spinal injury: midline tenderness + mechanism
+- Suspected pelvic fracture: instability on exam + hypotension
+- Amputated extremity / degloving injury
+- Burns > 20% BSA or involving face / airway / hands / genitalia
+
+=============================================================================
+OBSTETRIC RED FLAGS
+=============================================================================
+- Antepartum hemorrhage (placenta previa / abruption)
+- Eclampsia: seizure in pregnancy / postpartum
+- Cord prolapse
+- Signs of fetal distress
+- Ruptured ectopic pregnancy: amenorrhea + pelvic pain + hypotension
+
+=============================================================================
+ANAPHYLAXIS RED FLAGS
+=============================================================================
+- Urticaria + angioedema + stridor → IMMEDIATE airway threat
+- Hypotension following allergen exposure
+- GI symptoms + wheeze + skin reaction → anaphylaxis
+
+=============================================================================
+PSYCHIATRIC RED FLAGS
+=============================================================================
+- Active suicidal ideation with plan and means
+- Active homicidal ideation
+- Acute psychosis with agitation and safety risk
+- Acute intoxication with respiratory compromise

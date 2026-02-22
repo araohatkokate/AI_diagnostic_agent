@@ -1,0 +1,69 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Backend: FastAPI",
+			"type": "shell",
+			"command": "source backend/.venv/bin/activate && cd backend && python main.py",
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Backend: FastAPI",
+			"type": "shell",
+			"command": "source backend/.venv/bin/activate && cd backend && python main.py",
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Frontend: Vite",
+			"type": "shell",
+			"command": "cd frontend && npm run dev",
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Backend: FastAPI",
+			"type": "shell",
+			"command": "source backend/.venv/bin/activate && cd backend && python main.py",
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Backend: FastAPI",
+			"type": "shell",
+			"command": "source backend/.venv/bin/activate && cd backend && python main.py",
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Backend: FastAPI",
+			"type": "shell",
+			"command": "lsof -ti :8000 | xargs kill -9 2>/dev/null; sleep 1; source backend/.venv/bin/activate && cd backend && python main.py",
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Backend: FastAPI",
+			"type": "shell",
+			"command": "lsof -ti :8000 | xargs kill -9 2>/dev/null; sleep 2; source backend/.venv/bin/activate && cd backend && python main.py",
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Backend: FastAPI",
+			"type": "shell",
+			"command": "source backend/.venv/bin/activate && cd backend && python main.py",
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		}
+	]
+}

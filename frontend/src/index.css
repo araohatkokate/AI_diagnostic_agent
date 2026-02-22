@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    font-family: "Inter", system-ui, sans-serif;
+  }
+
+  body {
+    @apply bg-gray-950 text-gray-100 antialiased;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-gray-900;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gray-700 rounded-full;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-gray-900 border border-gray-800 rounded-xl p-5 shadow-lg;
+  }
+  .card-header {
+    @apply text-xs font-semibold uppercase tracking-wider text-gray-400 mb-3 flex items-center gap-2;
+  }
+  .badge {
+    @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium;
+  }
+  .btn-primary {
+    @apply flex items-center gap-2 px-5 py-2.5 rounded-lg font-semibold text-sm
+           bg-red-600 hover:bg-red-500 active:bg-red-700
+           transition-colors duration-150 disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply flex items-center gap-2 px-5 py-2.5 rounded-lg font-semibold text-sm
+           bg-gray-800 hover:bg-gray-700 active:bg-gray-900
+           transition-colors duration-150 disabled:opacity-40;
+  }
+  .animate-fade-in {
+    animation: fadeIn 0.4s ease-in-out both;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Recording pulse ring */
+@keyframes ping-slow {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.25);
+    opacity: 0.2;
+  }
+}
+.record-pulse {
+  animation: ping-slow 1.4s ease-in-out infinite;
+}

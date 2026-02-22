@@ -1,0 +1,718 @@
+[
+  {
+    "id": "PKL-001",
+    "name": "Parkland Memorial Hospital",
+    "address": "5200 Harry Hines Blvd, Dallas, TX 75235",
+    "county": "Dallas County",
+    "area": "Medical District, Dallas",
+    "lat": 32.8087,
+    "lng": -96.8386,
+    "specialties": [
+      "trauma surgery",
+      "emergency medicine",
+      "general surgery",
+      "burn care",
+      "obstetrics",
+      "toxicology",
+      "critical care",
+      "neurosurgery"
+    ],
+    "trauma_level": 1,
+    "beds_available": 8,
+    "icu_beds_available": 4,
+    "current_wait_minutes": 18,
+    "doctors": [
+      {
+        "id": "dr-pkl-001",
+        "name": "Dr. Marcus Webb",
+        "title": "MD",
+        "specialty": "Trauma Surgery",
+        "available": true,
+        "next_available_minutes": 0
+      },
+      {
+        "id": "dr-pkl-002",
+        "name": "Dr. Alicia Reyes",
+        "title": "MD",
+        "specialty": "Emergency Medicine",
+        "available": false,
+        "next_available_minutes": 20
+      },
+      {
+        "id": "dr-pkl-003",
+        "name": "Dr. James Okafor",
+        "title": "MD, PhD",
+        "specialty": "Burn Care & Critical Care",
+        "available": true,
+        "next_available_minutes": 0
+      }
+    ]
+  },
+  {
+    "id": "UTW-002",
+    "name": "Clements University Hospital (UT Southwestern)",
+    "address": "6201 Harry Hines Blvd, Dallas, TX 75390",
+    "county": "Dallas County",
+    "area": "Medical District, Dallas",
+    "lat": 32.8128,
+    "lng": -96.8398,
+    "specialties": [
+      "cardiovascular surgery",
+      "cardiology",
+      "neurology",
+      "neurosurgery",
+      "oncology",
+      "transplant surgery",
+      "critical care",
+      "stroke"
+    ],
+    "trauma_level": 1,
+    "beds_available": 6,
+    "icu_beds_available": 5,
+    "current_wait_minutes": 22,
+    "doctors": [
+      {
+        "id": "dr-utw-001",
+        "name": "Dr. Priya Sharma",
+        "title": "MD, PhD",
+        "specialty": "Cardiovascular Surgery",
+        "available": true,
+        "next_available_minutes": 0
+      },
+      {
+        "id": "dr-utw-002",
+        "name": "Dr. Robert Chen",
+        "title": "MD",
+        "specialty": "Neurology & Stroke",
+        "available": false,
+        "next_available_minutes": 35
+      },
+      {
+        "id": "dr-utw-003",
+        "name": "Dr. Fatima Al-Hassan",
+        "title": "MD",
+        "specialty": "Neurosurgery",
+        "available": true,
+        "next_available_minutes": 0
+      }
+    ]
+  },
+  {
+    "id": "CMC-003",
+    "name": "Children's Medical Center Dallas",
+    "address": "1935 Medical District Dr, Dallas, TX 75235",
+    "county": "Dallas County",
+    "area": "Medical District, Dallas",
+    "lat": 32.8098,
+    "lng": -96.8344,
+    "specialties": [
+      "pediatrics",
+      "pediatric surgery",
+      "pediatric cardiology",
+      "pediatric neurology",
+      "neonatology",
+      "pediatric trauma"
+    ],
+    "trauma_level": 1,
+    "beds_available": 10,
+    "icu_beds_available": 6,
+    "current_wait_minutes": 14,
+    "doctors": [
+      {
+        "id": "dr-cmc-001",
+        "name": "Dr. Keisha Brown",
+        "title": "MD",
+        "specialty": "Pediatric Emergency Medicine",
+        "available": true,
+        "next_available_minutes": 0
+      },
+      {
+        "id": "dr-cmc-002",
+        "name": "Dr. Lucas Petrov",
+        "title": "MD",
+        "specialty": "Pediatric Surgery",
+        "available": true,
+        "next_available_minutes": 0
+      },
+      {
+        "id": "dr-cmc-003",
+        "name": "Dr. Mei-Lin Zhou",
+        "title": "MD, PhD",
+        "specialty": "Neonatology",
+        "available": false,
+        "next_available_minutes": 15
+      }
+    ]
+  },
+  {
+    "id": "BAY-004",
+    "name": "Baylor University Medical Center",
+    "address": "3500 Gaston Ave, Dallas, TX 75246",
+    "county": "Dallas County",
+    "area": "East Dallas",
+    "lat": 32.7848,
+    "lng": -96.7774,
+    "specialties": [
+      "cardiology",
+      "cardiovascular surgery",
+      "orthopedics",
+      "transplant surgery",
+      "oncology",
+      "general surgery",
+      "neurology"
+    ],
+    "trauma_level": 1,
+    "beds_available": 7,
+    "icu_beds_available": 4,
+    "current_wait_minutes": 20,
+    "doctors": [
+      {
+        "id": "dr-bay-001",
+        "name": "Dr. Samuel Ortega",
+        "title": "MD",
+        "specialty": "Cardiology",
+        "available": false,
+        "next_available_minutes": 30
+      },
+      {
+        "id": "dr-bay-002",
+        "name": "Dr. Nina Patel",
+        "title": "MD, FRCS",
+        "specialty": "Cardiovascular Surgery",
+        "available": true,
+        "next_available_minutes": 0
+      },
+      {
+        "id": "dr-bay-003",
+        "name": "Dr. Todd Williamson",
+        "title": "MD",
+        "specialty": "Transplant Surgery",
+        "available": true,
+        "next_available_minutes": 0
+      }
+    ]
+  },
+  {
+    "id": "MTH-005",
+    "name": "Methodist Dallas Medical Center",
+    "address": "1441 N Beckley Ave, Dallas, TX 75203",
+    "county": "Dallas County",
+    "area": "Oak Cliff, Dallas",
+    "lat": 32.7654,
+    "lng": -96.8369,
+    "specialties": [
+      "cardiology",
+      "orthopedics",
+      "general surgery",
+      "stroke",
+      "emergency medicine",
+      "maternal-fetal medicine",
+      "obstetrics"
+    ],
+    "trauma_level": 2,
+    "beds_available": 9,
+    "icu_beds_available": 3,
+    "current_wait_minutes": 15,
+    "doctors": [
+      {
+        "id": "dr-mth-001",
+        "name": "Dr. Angela Torres",
+        "title": "MD",
+        "specialty": "Emergency Medicine",
+        "available": true,
+        "next_available_minutes": 0
+      },
+      {
+        "id": "dr-mth-002",
+        "name": "Dr. David Kim",
+        "title": "MD",
+        "specialty": "Stroke & Neurology",
+        "available": false,
+        "next_available_minutes": 25
+      },
+      {
+        "id": "dr-mth-003",
+        "name": "Dr. Susan Nakamura",
+        "title": "MD",
+        "specialty": "Maternal-Fetal Medicine",
+        "available": true,
+        "next_available_minutes": 0
+      }
+    ]
+  },
+  {
+    "id": "THP-006",
+    "name": "Texas Health Presbyterian Hospital Dallas",
+    "address": "8200 Walnut Hill Ln, Dallas, TX 75231",
+    "county": "Dallas County",
+    "area": "North Dallas",
+    "lat": 32.8654,
+    "lng": -96.7768,
+    "specialties": [
+      "cardiology",
+      "orthopedics",
+      "obstetrics",
+      "gynecology",
+      "general medicine",
+      "emergency medicine",
+      "internal medicine"
+    ],
+    "trauma_level": 2,
+    "beds_available": 7,
+    "icu_beds_available": 3,
+    "current_wait_minutes": 12,
+    "doctors": [
+      {
+        "id": "dr-thp-001",
+        "name": "Dr. Eric Holloway",
+        "title": "MD",
+        "specialty": "Cardiology",
+        "available": true,
+        "next_available_minutes": 0
+      },
+      {
+        "id": "dr-thp-002",
+        "name": "Dr. Danielle Moreau",
+        "title": "MD",
+        "specialty": "Orthopedics",
+        "available": false,
+        "next_available_minutes": 40
+      },
+      {
+        "id": "dr-thp-003",
+        "name": "Dr. Rashida Johnson",
+        "title": "MD",
+        "specialty": "Obstetrics & Gynecology",
+        "available": true,
+        "next_available_minutes": 0
+      }
+    ]
+  },
+  {
+    "id": "MCR-007",
+    "name": "Methodist Richardson Medical Center",
+    "address": "2831 E President George Bush Hwy, Richardson, TX 75082",
+    "county": "Dallas County",
+    "area": "Richardson",
+    "lat": 32.9754,
+    "lng": -96.6898,
+    "specialties": [
+      "cardiology",
+      "orthopedics",
+      "general surgery",
+      "emergency medicine",
+      "stroke",
+      "internal medicine"
+    ],
+    "trauma_level": 2,
+    "beds_available": 5,
+    "icu_beds_available": 2,
+    "current_wait_minutes": 10,
+    "doctors": [
+      {
+        "id": "dr-mcr-001",
+        "name": "Dr. Brandon Scott",
+        "title": "MD",
+        "specialty": "Emergency Medicine",
+        "available": true,
+        "next_available_minutes": 0
+      },
+      {
+        "id": "dr-mcr-002",
+        "name": "Dr. Yuki Tanaka",
+        "title": "MD",
+        "specialty": "Cardiology",
+        "available": true,
+        "next_available_minutes": 0
+      },
+      {
+        "id": "dr-mcr-003",
+        "name": "Dr. Patricia Graves",
+        "title": "MD",
+        "specialty": "Orthopedic Surgery",
+        "available": false,
+        "next_available_minutes": 20
+      }
+    ]
+  },
+  {
+    "id": "BSG-008",
+    "name": "Baylor Scott & White Medical Center \u2013 Garland",
+    "address": "2300 Marie Curie Blvd, Garland, TX 75042",
+    "county": "Dallas County",
+    "area": "Garland",
+    "lat": 32.9054,
+    "lng": -96.6408,
+    "specialties": [
+      "general surgery",
+      "orthopedics",
+      "emergency medicine",
+      "cardiology",
+      "internal medicine",
+      "wound care"
+    ],
+    "trauma_level": 3,
+    "beds_available": 6,
+    "icu_beds_available": 2,
+    "current_wait_minutes": 8,
+    "doctors": [
+      {
+        "id": "dr-bsg-001",
+        "name": "Dr. Carlton Hughes",
+        "title": "MD",
+        "specialty": "General Surgery",
+        "available": true,
+        "next_available_minutes": 0
+      },
+      {
+        "id": "dr-bsg-002",
+        "name": "Dr. Ingrid Larsson",
+        "title": "MD",
+        "specialty": "Emergency Medicine",
+        "available": false,
+        "next_available_minutes": 15
+      },
+      {
+        "id": "dr-bsg-003",
+        "name": "Dr. Omar Khalil",
+        "title": "MD",
+        "specialty": "Wound Care & Internal Medicine",
+        "available": true,
+        "next_available_minutes": 0
+      }
+    ]
+  },
+  {
+    "id": "TNP-009",
+    "name": "Texas Health Presbyterian Hospital Plano",
+    "address": "6200 W Parker Rd, Plano, TX 75093",
+    "county": "Collin County",
+    "area": "West Plano",
+    "lat": 33.0394,
+    "lng": -96.7918,
+    "specialties": [
+      "cardiology",
+      "orthopedics",
+      "obstetrics",
+      "gynecology",
+      "emergency medicine",
+      "general surgery",
+      "stroke"
+    ],
+    "trauma_level": 2,
+    "beds_available": 8,
+    "icu_beds_available": 4,
+    "current_wait_minutes": 11,
+    "doctors": [
+      {
+        "id": "dr-tnp-001",
+        "name": "Dr. Michelle Carter",
+        "title": "MD",
+        "specialty": "Obstetrics & Gynecology",
+        "available": true,
+        "next_available_minutes": 0
+      },
+      {
+        "id": "dr-tnp-002",
+        "name": "Dr. Ahmed Qureshi",
+        "title": "MD",
+        "specialty": "Cardiology",
+        "available": true,
+        "next_available_minutes": 0
+      },
+      {
+        "id": "dr-tnp-003",
+        "name": "Dr. Sarah Voss",
+        "title": "MD",
+        "specialty": "Emergency Medicine",
+        "available": false,
+        "next_available_minutes": 18
+      }
+    ]
+  },
+  {
+    "id": "MCP-010",
+    "name": "Medical City Plano",
+    "address": "3901 W 15th St, Plano, TX 75075",
+    "county": "Collin County",
+    "area": "Central Plano",
+    "lat": 33.0194,
+    "lng": -96.7218,
+    "specialties": [
+      "trauma surgery",
+      "neurosurgery",
+      "orthopedics",
+      "cardiology",
+      "oncology",
+      "emergency medicine",
+      "critical care"
+    ],
+    "trauma_level": 2,
+    "beds_available": 6,
+    "icu_beds_available": 3,
+    "current_wait_minutes": 14,
+    "doctors": [
+      {
+        "id": "dr-mcp-001",
+        "name": "Dr. Henry Nakashima",
+        "title": "MD",
+        "specialty": "Trauma Surgery",
+        "available": false,
+        "next_available_minutes": 22
+      },
+      {
+        "id": "dr-mcp-002",
+        "name": "Dr. Claire Dubois",
+        "title": "MD, PhD",
+        "specialty": "Neurosurgery",
+        "available": true,
+        "next_available_minutes": 0
+      },
+      {
+        "id": "dr-mcp-003",
+        "name": "Dr. Anthony Rivers",
+        "title": "MD",
+        "specialty": "Oncology",
+        "available": true,
+        "next_available_minutes": 0
+      }
+    ]
+  },
+  {
+    "id": "THA-011",
+    "name": "Texas Health Presbyterian Hospital Allen",
+    "address": "1105 Central Expressway N, Allen, TX 75013",
+    "county": "Collin County",
+    "area": "Allen",
+    "lat": 33.0954,
+    "lng": -96.6676,
+    "specialties": [
+      "general surgery",
+      "orthopedics",
+      "emergency medicine",
+      "obstetrics",
+      "cardiology",
+      "internal medicine"
+    ],
+    "trauma_level": 3,
+    "beds_available": 5,
+    "icu_beds_available": 2,
+    "current_wait_minutes": 7,
+    "doctors": [
+      {
+        "id": "dr-tha-001",
+        "name": "Dr. Monica Espinoza",
+        "title": "MD",
+        "specialty": "Emergency Medicine",
+        "available": true,
+        "next_available_minutes": 0
+      },
+      {
+        "id": "dr-tha-002",
+        "name": "Dr. William Park",
+        "title": "MD",
+        "specialty": "Orthopedic Surgery",
+        "available": true,
+        "next_available_minutes": 0
+      },
+      {
+        "id": "dr-tha-003",
+        "name": "Dr. Layla Mansouri",
+        "title": "MD",
+        "specialty": "Internal Medicine",
+        "available": false,
+        "next_available_minutes": 30
+      }
+    ]
+  },
+  {
+    "id": "MCM-012",
+    "name": "Medical City McKinney",
+    "address": "4500 Medical Center Dr, McKinney, TX 75069",
+    "county": "Collin County",
+    "area": "McKinney",
+    "lat": 33.1894,
+    "lng": -96.7018,
+    "specialties": [
+      "trauma surgery",
+      "cardiology",
+      "orthopedics",
+      "neurology",
+      "emergency medicine",
+      "general surgery",
+      "obstetrics"
+    ],
+    "trauma_level": 2,
+    "beds_available": 7,
+    "icu_beds_available": 3,
+    "current_wait_minutes": 9,
+    "doctors": [
+      {
+        "id": "dr-mcm-001",
+        "name": "Dr. Jason Wallace",
+        "title": "MD",
+        "specialty": "Trauma & Emergency Surgery",
+        "available": true,
+        "next_available_minutes": 0
+      },
+      {
+        "id": "dr-mcm-002",
+        "name": "Dr. Diana Flores",
+        "title": "MD",
+        "specialty": "Cardiology",
+        "available": false,
+        "next_available_minutes": 45
+      },
+      {
+        "id": "dr-mcm-003",
+        "name": "Dr. Rajesh Nair",
+        "title": "MD",
+        "specialty": "Neurology",
+        "available": true,
+        "next_available_minutes": 0
+      }
+    ]
+  },
+  {
+    "id": "BSM-013",
+    "name": "Baylor Scott & White Medical Center \u2013 McKinney",
+    "address": "5252 W University Dr, McKinney, TX 75071",
+    "county": "Collin County",
+    "area": "McKinney",
+    "lat": 33.2014,
+    "lng": -96.7418,
+    "specialties": [
+      "cardiology",
+      "orthopedics",
+      "general surgery",
+      "internal medicine",
+      "emergency medicine",
+      "rehabilitation"
+    ],
+    "trauma_level": 3,
+    "beds_available": 5,
+    "icu_beds_available": 2,
+    "current_wait_minutes": 6,
+    "doctors": [
+      {
+        "id": "dr-bsm-001",
+        "name": "Dr. Katherine Lee",
+        "title": "MD",
+        "specialty": "Orthopedics & Rehabilitation",
+        "available": true,
+        "next_available_minutes": 0
+      },
+      {
+        "id": "dr-bsm-002",
+        "name": "Dr. Marcus Thompson",
+        "title": "MD",
+        "specialty": "Cardiology",
+        "available": true,
+        "next_available_minutes": 0
+      },
+      {
+        "id": "dr-bsm-003",
+        "name": "Dr. Natalie Osei",
+        "title": "MD",
+        "specialty": "Emergency Medicine",
+        "available": false,
+        "next_available_minutes": 12
+      }
+    ]
+  },
+  {
+    "id": "THF-014",
+    "name": "Texas Health Frisco",
+    "address": "12400 Independence Pkwy, Frisco, TX 75035",
+    "county": "Collin County",
+    "area": "Frisco",
+    "lat": 33.1518,
+    "lng": -96.8218,
+    "specialties": [
+      "orthopedics",
+      "cardiology",
+      "obstetrics",
+      "gynecology",
+      "general surgery",
+      "emergency medicine",
+      "sports medicine"
+    ],
+    "trauma_level": 2,
+    "beds_available": 8,
+    "icu_beds_available": 3,
+    "current_wait_minutes": 8,
+    "doctors": [
+      {
+        "id": "dr-thf-001",
+        "name": "Dr. Steven Grant",
+        "title": "MD",
+        "specialty": "Sports Medicine & Orthopedics",
+        "available": true,
+        "next_available_minutes": 0
+      },
+      {
+        "id": "dr-thf-002",
+        "name": "Dr. Amanda Pierce",
+        "title": "MD",
+        "specialty": "Obstetrics & Gynecology",
+        "available": false,
+        "next_available_minutes": 28
+      },
+      {
+        "id": "dr-thf-003",
+        "name": "Dr. Kevin Ashford",
+        "title": "MD",
+        "specialty": "Emergency Medicine",
+        "available": true,
+        "next_available_minutes": 0
+      }
+    ]
+  },
+  {
+    "id": "MCF-015",
+    "name": "Medical City Frisco",
+    "address": "5500 Frisco Square Blvd, Frisco, TX 75034",
+    "county": "Collin County",
+    "area": "Frisco",
+    "lat": 33.1468,
+    "lng": -96.8262,
+    "specialties": [
+      "emergency medicine",
+      "general surgery",
+      "orthopedics",
+      "cardiology",
+      "internal medicine",
+      "obstetrics"
+    ],
+    "trauma_level": 3,
+    "beds_available": 6,
+    "icu_beds_available": 2,
+    "current_wait_minutes": 10,
+    "doctors": [
+      {
+        "id": "dr-mcf-001",
+        "name": "Dr. Grace Owusu",
+        "title": "MD",
+        "specialty": "Emergency Medicine",
+        "available": true,
+        "next_available_minutes": 0
+      },
+      {
+        "id": "dr-mcf-002",
+        "name": "Dr. Philip Durant",
+        "title": "MD",
+        "specialty": "General & Orthopedic Surgery",
+        "available": true,
+        "next_available_minutes": 0
+      },
+      {
+        "id": "dr-mcf-003",
+        "name": "Dr. Jasmine Iyer",
+        "title": "MD",
+        "specialty": "Cardiology",
+        "available": false,
+        "next_available_minutes": 35
+      }
+    ]
+  }
+]

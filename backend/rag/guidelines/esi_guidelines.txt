@@ -1,0 +1,106 @@
+ESI (Emergency Severity Index) Triage Guidelines — Reference for AI Triage Engine
+
+=============================================================================
+LEVEL 1 — IMMEDIATE (Resuscitation Required)
+=============================================================================
+Definition: Patient requires immediate life-saving intervention.
+The patient is critical and cannot wait.
+
+Criteria (any one sufficient):
+- Cardiac arrest / pulseless
+- Respiratory arrest / apnea
+- Severe respiratory distress — stridor, cyanosis, SpO2 < 85%
+- Unresponsive / minimally responsive (GCS ≤ 8)
+- Severe hypotension with signs of shock (systolic BP < 80 mmHg)
+- Major uncontrolled hemorrhage
+- Severe anaphylaxis with airway compromise
+- Status epilepticus (ongoing seizure > 5 min)
+- Suspected massive stroke (FAST positive + altered consciousness)
+- STEMI (ST-elevation MI): crushing chest pain + diaphoresis + radiation
+
+Clinical Action: Immediate physician assessment and resuscitation bay.
+
+=============================================================================
+LEVEL 2 — EMERGENT (High Risk — Could Deteriorate)
+=============================================================================
+Definition: Patient is in a high-risk situation or in severe pain/distress.
+Should be seen within 10–15 minutes.
+
+Criteria:
+- Chest pain with high cardiac risk (age > 50, diaphoresis, radiation to arm/jaw)
+- Acute stroke symptoms (FAST: facial droop, arm weakness, speech slurring, sudden onset)
+- Symptoms of aortic dissection (tearing chest/back pain, unequal BP in arms)
+- Acute altered mental status (confusion, agitation, new onset)
+- Severe abdominal pain (possible peritonitis, appendicitis, intestinal ischemia)
+- High fever (> 41°C / 106°F) or sepsis signs (tachycardia, hypotension, altered mentation)
+- Severe allergic reaction without airway compromise
+- Hypertensive emergency (BP > 220/120 with symptoms: headache, visual change)
+- Diabetic emergency: severe hypoglycemia (BG < 50) or DKA signs
+- Suicide attempt or serious psychiatric emergency with harm risk
+- Multiple trauma (high-energy mechanism, long-bone fractures)
+- Active labor with complications
+- Severe pain (VAS > 8/10) with systemic involvement
+
+Clinical Action: Physician evaluation within 10–15 minutes; continuous monitoring.
+
+=============================================================================
+LEVEL 3 — URGENT (Stable but Multiple Resources Required)
+=============================================================================
+Definition: Two or more diagnostic/therapeutic resources will be needed.
+Vital signs stable. Can wait 30–60 minutes.
+
+Criteria:
+- Moderate chest pain (atypical features, low cardiac risk)
+- Moderate abdominal pain, nausea/vomiting
+- Closed fractures or dislocations (non-weight-bearing)
+- Moderate respiratory distress (asthma exacerbation with response to bronchodilator)
+- Fever (38.5–40°C) with systemic symptoms (elderly, immunocompromised)
+- Moderate dehydration requiring IV fluids
+- Moderate head injury (brief LOC, amnesia)
+- Urinary tract infection with systemic symptoms (pyelonephritis)
+- Abdominal trauma (moderate mechanism)
+- Vaginal bleeding in pregnancy (stable vitals)
+- Mental health crisis — not actively dangerous
+
+Clinical Action: Multiple labs, imaging, or IV medications expected.
+
+=============================================================================
+LEVEL 4 — LESS URGENT (Stable, One Resource Needed)
+=============================================================================
+Definition: One diagnostic or therapeutic resource will be needed.
+Vital signs normal. Can safely wait 1–2 hours.
+
+Criteria:
+- Minor lacerations requiring sutures
+- Mild infections (cellulitis, abscess without sepsis)
+- Sprain or minor fracture (weight-bearing)
+- Mild abdominal pain (constipation, gastritis)
+- Minor headache (no red flags)
+- Conjunctivitis or minor eye irritation
+- Urinary tract infection (uncomplicated, afebrile)
+- Ear pain / sore throat / mild upper respiratory infection
+
+Clinical Action: Single test or treatment. Nurse-initiated protocol.
+
+=============================================================================
+LEVEL 5 — NON-URGENT (Stable, No Resources Needed)
+=============================================================================
+Definition: No immediate danger. History and exam are the key.
+Can safely wait 2+ hours or be referred to primary care.
+
+Criteria:
+- Minor skin rash or insect bite (no systemic reaction)
+- Routine medication refill
+- Chronic pain follow-up (stable, no change)
+- Minor cold / cough (no fever, no dyspnea)
+- Documentation or disability certification
+
+===========================================================================
+VITAL SIGN THRESHOLDS (Adult Reference)
+===========================================================================
+Heart Rate:      Bradycardia < 60 bpm | Tachycardia > 100 bpm | Severe > 130 bpm
+Resp Rate:       Normal 12–20 /min | Tachypnea > 20 | Severe > 30
+Temp:            Fever > 38.3°C | High > 40°C | Hypothermia < 35°C
+SpO2:            Normal ≥ 95% | Concern < 92% | Critical < 85%
+Systolic BP:     Hypotension < 90 | Hypertensive Crisis > 180
+GCS:             Normal 15 | Moderate impairment 9–14 | Severe ≤ 8

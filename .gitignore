@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+backend/.venv/
+.venv/
+venv/
+env/
+
+# Environment variables
+.env
+*.env
+
+# ChromaDB (vector store data — regenerated on startup)
+backend/chroma_db/
+
+# Booking / patient runtime data
+backend/data/ambulance_bookings.json
+backend/data/doctor_bookings.json
+backend/data/patients.json
+
+# Node / frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/settings.json
+.idea/
+*.swp
+*.swo
